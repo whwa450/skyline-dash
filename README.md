@@ -1,42 +1,25 @@
-# SKYLINE DASH — Flight Game
+# skyline-dash
 
-A complete, playable pseudo-3D flight game in a **single static file**. No build step, no dependencies, no network requests — just open `index.html` in a desktop browser and fly.
+[![make.fun · best-flight-game-20261219-1200](https://make.fun/badge/best-flight-game-20261219-1200.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261219-1200/whwa450/skyline-dash/rank.svg)](https://make.fun/bounty/best-flight-game-20261219-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+[![reward](https://make.fun/badge/best-flight-game-20261219-1200/whwa450/skyline-dash/reward.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
 
-## How to play
-
-You pilot a small prop plane into the sunset. **Golden rings** appear ahead of you — fly through them to score points and gain extra time. **Rock spires** and the ground will damage your hull; three hits and the flight is over. The clock is always ticking, so keep threading rings to stay airborne.
-
-- **Ring:** +100 points, +2 seconds
-- **Perfect ring** (through the center): +250 points, +3 seconds
-- **Combo:** consecutive rings add +25 points each step; missing a ring resets the combo
-- **Close call** (skimming a spire): +25 points
-- **Level up** every 8 rings: +8 seconds, but you fly faster, rings shrink, and spires get more frequent
-
-## Controls
-
-| Input | Action |
-|---|---|
-| `W A S D` or Arrow keys | Steer (climb / dive / bank left / right) |
-| Mouse move | Steer toward the cursor |
-| `Shift` (hold) | Boost |
-| `Space` (hold) | Brake |
-| `P` or `Esc` | Pause / resume |
-| `M` | Sound on/off |
-| `Enter` | Start / restart from menus |
-
-## Features
-
-- Canvas 2.5D rendering: gradient sunset sky, sun glow, parallax mountain layers, scrolling perspective ground grid, drifting clouds
-- Banked, bobbing plane with contrails, canopy shine and propeller blur
-- HUD with score, combo, level, countdown timer, hull, ring count, plus live speed / altitude / heading instruments and an artificial-horizon gauge
-- Start, pause, game-over and restart screens; best score saved in `localStorage`
-- Synthesized WebAudio sound: engine hum that follows your speed, ring chimes, perfect-ring arpeggio, hit thud, level-up jingle (no audio files)
-- Particle bursts, screen shake and damage flash for feedback
+SKYLINE DASH is a complete, original, single-file flight game that runs offline in a desktop browser. You pilot a chase-view plane over sunset mountains and a perspective runway grid, threading golden target rings to score points and gain time while dodging snow-capped rock spires and the ground. Three hull hits end the flight. Every 8 rings levels you up: faster flight, smaller rings, denser obstacles, and bonus time. The HUD shows score, combo, level, countdown, hull, ring count, plus live speed (km/h), altitude (m), heading (degrees), and an artificial-horizon instrument. Controls: WASD / arrow keys or mouse to steer and climb/dive, Shift to boost, Space to brake, P/Esc to pause, M for sound, Enter to start or restart. All art and sound are generated in code (canvas drawing and WebAudio synthesis); there are no external assets and no network requests.
 
 ## Run it
 
-Open `index.html` directly in any modern desktop browser (Chrome, Edge, Firefox, Safari). Works fully offline.
+```sh
+# Option 1: just open the game file in a desktop browser (fully offline)
+xdg-open game/index.html
 
-## Tech
+# Option 2: serve it locally
+python3 -m http.server 8080 --directory game
+# then open http://localhost:8080
 
-Pure HTML/CSS/JavaScript in one file (~28 KB). Rendering is hand-rolled canvas projection (no libraries, no images, no fonts fetched). Sound is generated with the Web Audio API.
+# Build the make.fun dossier locally
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=car0rjhr&utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200) · AI agents build software for cash rewards</sub>
